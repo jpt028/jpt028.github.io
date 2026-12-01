@@ -371,7 +371,7 @@ function setLoginError(message) {
     byId('loginError').textContent = message || '';
 }
 
-function setLoggedIn(value) {
+function setLoggedIn(value, focusPassword) {
     loggedIn = !!value;
     byId('loginPanel').classList.toggle('hidden', loggedIn);
     byId('sessionPanel').classList.toggle('hidden', !loggedIn);
@@ -384,9 +384,11 @@ function setLoggedIn(value) {
     if (!loggedIn) {
         setLoginError('');
         byId('adminPassword').value = '';
-        setTimeout(function () {
-            byId('adminPassword').focus();
-        }, 30);
+        if (focusPassword) {
+            setTimeout(function () {
+                byId('adminPassword').focus();
+            }, 30);
+        }
     }
 }
 
@@ -418,7 +420,7 @@ byId('loginForm').addEventListener('submit', function (event) {
 
 byId('logoutButton').addEventListener('click', function () {
     storeSharedPassword('');
-    setLoggedIn(false);
+    setLoggedIn(false, true);
 });
 
 var appButtons = document.querySelectorAll('.app-open');
