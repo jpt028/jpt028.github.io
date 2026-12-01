@@ -39,7 +39,7 @@ https://jpt028.github.io/.
 
 1. Edit `index.html`.
 2. Commit and push to `main`.
-3. Open https://jpt028.github.io/ with a cache-busting query such as `?v=20261201a`.
+3. Open https://jpt028.github.io/ with a cache-busting query such as `?v=20261201e`.
 
 ## Notes
 
