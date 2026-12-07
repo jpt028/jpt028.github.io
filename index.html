@@ -19,6 +19,8 @@
         --green-dark: #0a4d39;
         --blue: #155b8a;
         --blue-dark: #0e4163;
+        --violet: #6d3fa0;
+        --violet-dark: #532e7b;
         --shadow: 0 18px 45px rgba(22, 35, 46, 0.10);
     }
     * { box-sizing: border-box; }
@@ -150,6 +152,8 @@
     .btn.secondary:hover, .btn.secondary:focus-visible { background: #eef4f7; }
     .btn.blue { background: var(--blue); }
     .btn.blue:hover, .btn.blue:focus-visible { background: var(--blue-dark); }
+    .btn.violet { background: var(--violet); }
+    .btn.violet:hover, .btn.violet:focus-visible { background: var(--violet-dark); }
     .btn:disabled {
         cursor: not-allowed;
         opacity: 0.55;
@@ -192,7 +196,7 @@
     .hidden { display: none !important; }
     .apps {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         gap: 18px;
     }
     .app-card {
@@ -224,6 +228,7 @@
         letter-spacing: 0.04em;
     }
     .app-card.rtw .app-icon { background: var(--blue); }
+    .app-card.error-report .app-icon { background: var(--violet); }
     .app-card h2 {
         margin: 0;
         font-size: 20px;
@@ -336,6 +341,19 @@
             </div>
             <p class="app-note">Staff should use the personal link sent by the admin.</p>
         </article>
+
+        <article class="app-card error-report" id="errorCard">
+            <div class="app-top">
+                <div class="app-icon" aria-hidden="true">ER</div>
+                <h2>Error Report Form</h2>
+            </div>
+            <p>Receipt and error reports with auto-filled staff details, admin-maintained dropdowns, camera photo capture, and CSV/print export.</p>
+            <div class="app-actions">
+                <button class="btn violet app-open" type="button" data-app="error" data-url="https://jpt028.github.io/error-report-form/admin.html" data-version="20261207a">Open admin</button>
+                <a class="btn secondary" href="https://jpt028.github.io/error-report-form/" role="button">Staff form</a>
+            </div>
+            <p class="app-note">Staff should use the link sent by the admin.</p>
+        </article>
     </main>
 
     <p class="footer">
@@ -377,6 +395,7 @@ function setLoggedIn(value, focusPassword) {
     byId('sessionPanel').classList.toggle('hidden', !loggedIn);
     byId('explanationCard').classList.toggle('locked', !loggedIn);
     byId('returnCard').classList.toggle('locked', !loggedIn);
+    byId('errorCard').classList.toggle('locked', !loggedIn);
     var buttons = document.querySelectorAll('.app-open');
     for (var i = 0; i < buttons.length; i++) {
         buttons[i].setAttribute('aria-disabled', loggedIn ? 'false' : 'true');
