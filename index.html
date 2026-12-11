@@ -269,6 +269,25 @@
         line-height: 1.5;
         text-align: center;
     }
+    /* Flat theme details */
+    body {
+        background: var(--page);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .logo { border-radius: 8px; padding: 6px 8px; }
+    .login-card { border-radius: 12px; box-shadow: none; }
+    input[type="password"] { background: #fff; border-radius: 8px; border-color: #c3d0d8; }
+    input[type="password"]:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(15, 107, 79, .16); }
+    .btn { border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .btn.secondary { display: inline-flex; align-items: center; justify-content: center; }
+    .session-badge { border-radius: 8px; }
+    .apps { gap: 16px; }
+    .app-card { border-radius: 12px; box-shadow: none; border-top: 4px solid var(--green); }
+    .app-card.rtw { border-top-color: var(--blue); }
+    .app-card.error-report { border-top-color: var(--violet); }
+    .app-icon { border-radius: 10px; width: 46px; height: 46px; flex-basis: 46px; font-size: 14px; }
+    .footer { color: #6d7d88; }
+
     @media (max-width: 720px) {
         .wrap { padding: 18px 14px 36px; }
         .site-header { gap: 12px; margin-bottom: 18px; }
@@ -323,8 +342,8 @@
             </div>
             <p>Staff explanation letters, roster and data-integrity notes, supervisor comments and signatures.</p>
             <div class="app-actions">
-                <button class="btn app-open" type="button" data-app="explanation" data-url="https://jpt028.github.io/explanation-letter/admin.html" data-version="20261208a">Open admin</button>
-                <a class="btn secondary" href="https://jpt028.github.io/explanation-letter/" role="button">Staff form</a>
+                <button class="btn app-open" type="button" data-app="explanation" data-url="https://jpt028.github.io/explanation-letter/admin.html" data-version="20261211b">Open admin</button>
+                <a class="btn secondary" href="https://jpt028.github.io/explanation-letter/?v=20261211b" role="button">Staff form</a>
             </div>
             <p class="app-note">Staff should use the personal link sent by the admin.</p>
         </article>
@@ -336,8 +355,8 @@
             </div>
             <p>Return-to-work forms, staff roster, medical certificate upload, supervisor review, PDF and print.</p>
             <div class="app-actions">
-                <button class="btn blue app-open" type="button" data-app="return" data-url="https://jpt028.github.io/return-to-work-form/admin.html" data-version="20261203d">Open admin</button>
-                <a class="btn secondary" href="https://jpt028.github.io/return-to-work-form/" role="button">Staff form</a>
+                <button class="btn blue app-open" type="button" data-app="return" data-url="https://jpt028.github.io/return-to-work-form/admin.html" data-version="20261211b">Open admin</button>
+                <a class="btn secondary" href="https://jpt028.github.io/return-to-work-form/?v=20261211b" role="button">Staff form</a>
             </div>
             <p class="app-note">Staff should use the personal link sent by the admin.</p>
         </article>
@@ -349,8 +368,8 @@
             </div>
             <p>Receipt and error reports with auto-filled staff details, admin-maintained dropdowns, camera photo capture, and CSV/print export.</p>
             <div class="app-actions">
-                <button class="btn violet app-open" type="button" data-app="error" data-url="https://jpt028.github.io/error-report-form/admin.html" data-version="20261208c">Open admin</button>
-                <a class="btn secondary" href="https://jpt028.github.io/error-report-form/" role="button">Staff form</a>
+                <button class="btn violet app-open" type="button" data-app="error" data-url="https://jpt028.github.io/error-report-form/admin.html" data-version="20261211b">Open admin</button>
+                <a class="btn secondary" href="https://jpt028.github.io/error-report-form/?v=20261211b" role="button">Staff form</a>
             </div>
             <p class="app-note">Staff should use the link sent by the admin.</p>
         </article>
